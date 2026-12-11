@@ -8,29 +8,29 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: #1e1e1e; /* Dark background to match screenshot aesthetic */
+  /* Changed from black to a smooth modern gradient */
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); 
   color: #333;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
   width: 100%;
   max-width: 1100px;
-  background: #e0f2fe; /* Light blue background */
-  padding: 40px;
-  border-radius: 32px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  /* Removed the inner padding and shadow, letting the calculator-wrapper handle it */
 }
 
 .calculator-wrapper {
   background: #ffffff;
   border-radius: 24px;
-  padding: 24px 32px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  padding: 32px 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* Soft shadow instead of heavy black */
+  border: 1px solid #e2e8f0;
 }
 
 /* --- Navigation --- */
@@ -46,29 +46,36 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: #2563eb;
 }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 12px;
 }
 
-.nav-links a {
-  text-decoration: none;
+/* Changed from <a> to <button> to stop page reloads */
+.nav-link {
+  background: transparent;
+  border: none;
   color: #666;
   font-size: 0.9rem;
   font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease; /* Smooth transition */
 }
 
-.nav-links a.active {
+.nav-link:hover {
+  color: #000;
+  background: #f4f4f5;
+}
+
+.nav-link.active {
   color: #000;
   font-weight: 600;
   background: #f4f4f5;
-  padding: 6px 16px;
-  border-radius: 20px;
 }
 
 .nav-actions {
@@ -84,7 +91,14 @@ body {
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 500;
+  font-family: 'Inter', sans-serif;
   cursor: pointer;
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+.btn-dark:hover {
+  background: #333;
+  transform: translateY(-1px); /* Slight lift on hover */
 }
 
 /* --- Main Layout --- */
@@ -118,8 +132,9 @@ body {
   font-size: 0.9rem;
   font-weight: 500;
   color: #666;
+  font-family: 'Inter', sans-serif;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease; /* Smooth transition fixes the "vibrating" feel */
 }
 
 .tab.active {
@@ -143,6 +158,8 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 16px;
+  /* Ensures layout doesn't jump around when numbers change */
+  min-height: 32px; 
 }
 
 /* Custom Range Slider */
@@ -156,6 +173,7 @@ input[type=range] {
   background-repeat: no-repeat;
   background-color: #e5e7eb;
   cursor: pointer;
+  outline: none;
 }
 
 input[type=range]::-webkit-slider-thumb {
@@ -167,6 +185,11 @@ input[type=range]::-webkit-slider-thumb {
   border: 4px solid #fff;
   box-shadow: 0 0 0 2px #2563eb;
   cursor: pointer;
+  transition: transform 0.2s ease; /* Smooth thumb scale */
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
 }
 
 /* --- Right Panel --- */
@@ -178,6 +201,7 @@ input[type=range]::-webkit-slider-thumb {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border: 1px solid #f1f5f9;
 }
 
 /* CSS Donut Chart */
@@ -193,6 +217,7 @@ input[type=range]::-webkit-slider-thumb {
   justify-content: center;
   align-items: center;
   position: relative;
+  transition: background 0.4s ease; /* Smooths the chart color update */
 }
 
 .chart-inner {
@@ -235,22 +260,16 @@ input[type=range]::-webkit-slider-thumb {
   color: #111;
 }
 
-.val-blue {
-  color: #2563eb;
+/* Adding a smooth transition to the text colors to stop the "shaking" effect */
+.val-blue, .val-pink, .val-black {
   font-weight: 700;
   font-size: 1.1rem;
+  transition: color 0.3s ease;
 }
 
-.val-pink {
-  color: #ff1493;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.val-black {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
+.val-blue { color: #2563eb; }
+.val-pink { color: #ff1493; }
+.val-black { color: #111; }
 
 /* --- Responsive --- */
 @media (max-width: 900px) {
@@ -268,10 +287,6 @@ input[type=range]::-webkit-slider-thumb {
 }
 
 @media (max-width: 600px) {
-  .app-container {
-    padding: 16px;
-    border-radius: 20px;
-  }
   .calculator-wrapper {
     padding: 20px;
   }
@@ -279,6 +294,6 @@ input[type=range]::-webkit-slider-thumb {
     padding: 24px;
   }
   .nav-actions {
-    display: none; /* Hide buttons on small mobile */
+    display: none;
   }
 }

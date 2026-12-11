@@ -11,6 +11,7 @@ export default function App() {
   const [interestRate, setInterestRate] = useState(DEFAULTS.interestRate);
   const [tenureValue, setTenureValue] = useState(DEFAULTS.tenureValue);
   const [loanType, setLoanType] = useState("Personal loan");
+  const [activeNav, setActiveNav] = useState("Calculator"); // Tracks active nav link
 
   const months = useMemo(() => tenureValue * 12, [tenureValue]);
 
@@ -30,7 +31,6 @@ export default function App() {
     return { valid: true, emi, totalInterest, totalPayment };
   }, [loanAmount, interestRate, months]);
 
-  // Calculate percentages for the Donut Chart
   const principalPct = result.valid && result.totalPayment > 0 
     ? (loanAmount / result.totalPayment) * 100 
     : 0;
@@ -46,7 +46,6 @@ export default function App() {
 
   const handleTypeChange = (type) => {
     setLoanType(type);
-    // Optional: Set different defaults based on loan type
     if (type === "Car loan") {
       setLoanAmount(800000);
       setInterestRate(8.5);
@@ -74,10 +73,15 @@ export default function App() {
             </svg>
           </div>
           <div className="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Services</a>
-            <a href="#">Finances</a>
-            <a href="#" className="active">Calculator</a>
+            {["Home", "Services", "Finances", "Calculator"].map((link) => (
+              <button
+                key={link}
+                className={`nav-link ${activeNav === link ? "active" : ""}`}
+                onClick={() => setActiveNav(link)}
+              >
+                {link}
+              </button>
+            ))}
           </div>
           <div className="nav-actions">
             <button className="btn-dark">Apply Loan</button>
@@ -150,8 +154,6 @@ export default function App() {
 
           {/* Right Panel - Results & Chart */}
           <div className="results-panel">
-            
-            {/* CSS Donut Chart */}
             <div className="chart-container">
               <div 
                 className="donut-chart"
@@ -166,7 +168,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Result Rows */}
             <div className="result-details">
               <div className="result-row">
                 <span>Loan Amount</span>
@@ -181,7 +182,6 @@ export default function App() {
                 <span className="val-black">{formatINR(result.totalPayment)}</span>
               </div>
             </div>
-            
           </div>
         </div>
       </div>
