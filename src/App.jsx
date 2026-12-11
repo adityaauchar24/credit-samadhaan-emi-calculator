@@ -11,7 +11,7 @@ export default function App() {
   const [interestRate, setInterestRate] = useState(DEFAULTS.interestRate);
   const [tenureValue, setTenureValue] = useState(DEFAULTS.tenureValue);
   const [loanType, setLoanType] = useState("Personal loan");
-  const [activeNav, setActiveNav] = useState("Calculator"); // Tracks active nav link
+  const [activeNav, setActiveNav] = useState("Calculator");
 
   const months = useMemo(() => tenureValue * 12, [tenureValue]);
 
@@ -65,7 +65,6 @@ export default function App() {
     <div className="app-container">
       <div className="calculator-wrapper">
         
-        {/* Top Navigation */}
         <nav className="top-nav">
           <div className="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -90,7 +89,6 @@ export default function App() {
         </nav>
 
         <div className="main-content">
-          {/* Left Panel - Inputs */}
           <div className="input-panel">
             <h2>Calculate interests on loan</h2>
 
@@ -106,10 +104,11 @@ export default function App() {
               ))}
             </div>
 
-            {/* Loan Amount Input */}
             <div className="slider-group">
               <label>Loan Amount</label>
-              <div className="value-display">{formatINR(loanAmount)}</div>
+              <div className="value-display">
+                <span>{formatINR(loanAmount)}</span>
+              </div>
               <input
                 type="range"
                 min="10000"
@@ -121,10 +120,11 @@ export default function App() {
               />
             </div>
 
-            {/* Interest Rate Input */}
             <div className="slider-group">
               <label>Interest Rate</label>
-              <div className="value-display">{interestRate}%</div>
+              <div className="value-display">
+                <span>{interestRate}%</span>
+              </div>
               <input
                 type="range"
                 min="1"
@@ -136,10 +136,11 @@ export default function App() {
               />
             </div>
 
-            {/* Tenure Input */}
             <div className="slider-group">
               <label>Loan Tenure</label>
-              <div className="value-display">{tenureValue} Years</div>
+              <div className="value-display">
+                <span>{tenureValue} Years</span>
+              </div>
               <input
                 type="range"
                 min="1"
@@ -152,7 +153,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right Panel - Results & Chart */}
           <div className="results-panel">
             <div className="chart-container">
               <div 
