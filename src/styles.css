@@ -16,13 +16,14 @@ body {
   min-height: 100vh;
   padding: 20px;
   -webkit-font-smoothing: antialiased;
-  /* Stops the whole page from shaking horizontally */
   overflow-x: hidden; 
 }
 
 .app-container {
   width: 100%;
   max-width: 1100px;
+  /* Locked width */
+  min-width: 320px;
 }
 
 .calculator-wrapper {
@@ -31,6 +32,8 @@ body {
   padding: 32px 40px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.08);
   border: 1px solid #e2e8f0;
+  /* Locked height behavior */
+  min-height: 600px; 
 }
 
 /* --- Navigation --- */
@@ -46,18 +49,23 @@ body {
 .logo {
   display: flex;
   align-items: center;
+  /* Fixed width so it doesn't push the nav */
+  width: 32px; 
 }
 
 .nav-links {
   display: flex;
   gap: 12px;
+  /* Fixed width container */
+  min-width: 350px;
+  justify-content: center;
 }
 
 .nav-link {
   background: transparent;
   border: none;
   color: #666;
-  font-size: 0.9rem;
+  font-size: 0.9rem; /* Fixed font size, no clamping */
   font-weight: 500;
   font-family: 'Inter', sans-serif;
   cursor: pointer;
@@ -75,6 +83,9 @@ body {
 .nav-actions {
   display: flex;
   gap: 12px;
+  /* Fixed width so buttons don't move */
+  min-width: 200px;
+  justify-content: flex-end;
 }
 
 .btn-dark {
@@ -88,6 +99,7 @@ body {
   font-family: 'Inter', sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .btn-dark:hover {
@@ -98,13 +110,18 @@ body {
 /* --- Main Layout --- */
 .main-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Forces the grid columns to be exactly 50/50 and never change */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
-  /* Fixes layout shift between panels */
   align-items: start; 
 }
 
 /* --- Left Panel --- */
+.input-panel {
+  /* Fixed width */
+  width: 100%;
+}
+
 .input-panel h2 {
   font-size: 1.5rem;
   font-weight: 600;
@@ -117,6 +134,8 @@ body {
   padding: 6px;
   border-radius: 12px;
   margin-bottom: 32px;
+  /* Fixed height so it doesn't shrink */
+  height: 52px; 
 }
 
 .tab {
@@ -131,6 +150,7 @@ body {
   font-family: 'Inter', sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .tab.active {
@@ -141,29 +161,33 @@ body {
 
 .slider-group {
   margin-bottom: 32px;
+  /* Fixed height so the container never grows or shrinks */
+  height: 110px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .slider-group label {
   display: block;
   font-size: 0.9rem;
   font-weight: 600;
-  margin-bottom: 8px;
 }
 
 /* Locking the display width and height stops the shaking */
 .value-display {
-  font-size: 1.5rem;
+  font-size: 1.5rem; /* Fixed font size */
   font-weight: 700;
-  margin-bottom: 16px;
-  height: 36px;
+  height: 36px; /* Fixed height */
   display: flex;
   align-items: center;
   overflow: hidden; 
+  white-space: nowrap;
 }
 
 .value-display span {
-  white-space: nowrap; /* Prevents text from wrapping to a new line */
-  font-variant-numeric: tabular-nums; /* Makes all numbers equal width */
+  font-variant-numeric: tabular-nums; 
+  white-space: nowrap;
 }
 
 /* Custom Range Slider */
@@ -178,6 +202,8 @@ input[type=range] {
   background-color: #e5e7eb;
   cursor: pointer;
   outline: none;
+  /* Stops the slider from moving vertically */
+  margin: 0;
 }
 
 input[type=range]::-webkit-slider-thumb {
@@ -204,15 +230,19 @@ input[type=range]::-webkit-slider-thumb:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   border: 1px solid #f1f5f9;
-  /* Fixed width stops the panel from expanding when numbers get large */
-  width: 100%; 
+  /* Locked width and height so the panel never moves */
+  width: 100%;
+  min-height: 480px;
+  justify-content: center;
 }
 
 /* CSS Donut Chart */
 .chart-container {
   margin-bottom: 40px;
+  /* Fixed size so it doesn't scale */
+  width: 220px;
+  height: 220px;
 }
 
 .donut-chart {
@@ -245,7 +275,7 @@ input[type=range]::-webkit-slider-thumb:hover {
 }
 
 .chart-inner strong {
-  font-size: 1.4rem;
+  font-size: 1.4rem; /* Fixed size */
   color: #000;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -266,13 +296,15 @@ input[type=range]::-webkit-slider-thumb:hover {
   font-size: 1rem;
   font-weight: 500;
   color: #111;
+  /* Fixed height for rows */
+  height: 24px; 
 }
 
 .val-blue, .val-pink, .val-black {
   font-weight: 700;
-  font-size: 1.1rem;
-  white-space: nowrap; /* Stops wrapping */
-  font-variant-numeric: tabular-nums; /* Locks number width */
+  font-size: 1.1rem; /* Fixed size */
+  white-space: nowrap; 
+  font-variant-numeric: tabular-nums; 
 }
 
 .val-blue { color: #2563eb; }
@@ -291,15 +323,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-  }
-}
-
-@media (max-width: 600px) {
-  .calculator-wrapper {
-    padding: 20px;
-  }
-  .results-panel {
-    padding: 24px;
+    min-width: auto;
   }
   .nav-actions {
     display: none;
